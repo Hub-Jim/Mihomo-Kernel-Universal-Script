@@ -1,15 +1,15 @@
 # ============================================================
-# Mihomo Android V0.1
-# Target: Android / iQOO Z11 Turbo (V2536A)
-# Subscription: local placeholder only; never paste credentials into chat.
+# Mihomo Android V0.1 配置
+# 目标设备：Android / iQOO Z11 Turbo（V2536A）
+# 订阅地址：仅保留本地占位符；切勿在聊天中粘贴订阅凭证。
 #
-# IMPORTANT:
-# 1) Replace YOUR_SUBSCRIPTION_URL locally with a URL that returns a Mihomo/Clash proxy-provider YAML
-#    (a YAML document containing a "proxies:" list). Base64 subscriptions or full client configs
-#    are not guaranteed to work as a proxy-provider URL.
-# 2) Do not share this file after inserting your private subscription URL.
-# 3) Regional groups match node names. Adjust filters if your provider uses other names.
-# 4) This is a starter configuration, not yet validated on your phone.
+# 重要说明：
+# 1）请仅在本地将 YOUR_SUBSCRIPTION_URL 替换为返回 Mihomo/Clash 代理提供者 YAML 的地址。
+#    返回内容应为包含 "proxies:" 列表的 YAML 文档。Base64 订阅或完整客户端配置
+#    不保证能够直接作为 proxy-provider 使用。
+# 2）填入私人订阅地址后，请勿分享或提交此文件。
+# 3）地区策略组根据节点名称筛选；如果机场使用其他命名方式，请相应调整筛选条件。
+# 4）这是一份初始配置，尚未完成手机实机验证。
 # ============================================================
 
 mixed-port: 7890
@@ -25,7 +25,7 @@ profile:
   store-selected: true
   store-fake-ip: true
 
-# Android VPN/TUN is normally started and permissioned by the client app.
+# Android VPN/TUN 通常由客户端应用申请权限并启动。
 tun:
   enable: true
   stack: system
@@ -33,11 +33,11 @@ tun:
   auto-detect-interface: true
   dns-hijack:
     - any:53
-  # Android: strict-route helps prevent address leaks and allows DNS hijacking to work.
-  # If Android Private DNS is set to a custom provider, DNS hijacking may not work as expected.
+  # Android：strict-route 有助于减少流量泄漏，并使 DNS 劫持正常工作。
+  # 如果 Android 私人 DNS 设置为自定义服务商，DNS 劫持可能无法按预期工作。
   strict-route: true
 
-# DNS bootstrap and resolver settings.
+# DNS 引导解析与解析器设置。
 dns:
   enable: true
   ipv6: false
@@ -53,9 +53,9 @@ dns:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
   fake-ip-filter:
-    # Keep single-label hostnames (for example, localhost) on real IPs.
+    # 单标签主机名（例如 localhost）使用真实 IP，不分配 Fake-IP。
     - '*'
-    # Keep local network domains and their subdomains on real IPs.
+    # 局域网域名及其子域名使用真实 IP，不分配 Fake-IP。
     - '+.lan'
     - '+.local'
     - 'time.*.com'
@@ -65,8 +65,8 @@ dns:
     - 'connectivitycheck.android.com'
     - 'captive.apple.com'
 
-# Single subscription provider.
-# The URL below is deliberately a placeholder and must be replaced locally.
+# 单个订阅代理提供者。
+# 下方地址有意设置为占位符，必须在本地替换。
 proxy-providers:
   airport:
     type: http
@@ -228,7 +228,7 @@ proxy-groups:
       - DIRECT
 
 rules:
-  # LAN and local names
+  # 局域网与本地域名
   - DOMAIN,localhost,DIRECT
   - DOMAIN-SUFFIX,local,DIRECT
   - DOMAIN-SUFFIX,lan,DIRECT
@@ -239,7 +239,7 @@ rules:
   - IP-CIDR6,fc00::/7,DIRECT,no-resolve
   - IP-CIDR6,fe80::/10,DIRECT,no-resolve
 
-  # AI
+  # AI 人工智能服务
   - DOMAIN-SUFFIX,openai.com,AI 服务
   - DOMAIN-SUFFIX,chatgpt.com,AI 服务
   - DOMAIN-SUFFIX,oaistatic.com,AI 服务
@@ -250,13 +250,13 @@ rules:
   - DOMAIN-SUFFIX,gemini.google.com,AI 服务
   - DOMAIN-SUFFIX,ai.google.dev,AI 服务
 
-  # Music
+  # 音乐服务
   - DOMAIN-SUFFIX,spotify.com,音乐服务
   - DOMAIN-SUFFIX,scdn.co,音乐服务
   - DOMAIN-SUFFIX,music.youtube.com,音乐服务
   - DOMAIN-SUFFIX,deezer.com,音乐服务
 
-  # Streaming / video
+  # 流媒体与视频服务
   - DOMAIN-SUFFIX,youtube.com,流媒体
   - DOMAIN-SUFFIX,youtu.be,流媒体
   - DOMAIN-SUFFIX,googlevideo.com,流媒体
@@ -269,7 +269,7 @@ rules:
   - DOMAIN-SUFFIX,primevideo.com,流媒体
   - DOMAIN-SUFFIX,twitch.tv,流媒体
 
-  # Social / messaging
+  # 社交平台与即时通讯
   - DOMAIN-SUFFIX,telegram.org,社交平台
   - DOMAIN-SUFFIX,t.me,社交平台
   - DOMAIN-SUFFIX,tdesktop.com,社交平台
@@ -285,7 +285,7 @@ rules:
   - DOMAIN-SUFFIX,discord.com,社交平台
   - DOMAIN-SUFFIX,discord.gg,社交平台
 
-  # Gaming
+  # 游戏平台
   - DOMAIN-SUFFIX,steampowered.com,游戏平台
   - DOMAIN-SUFFIX,steamcommunity.com,游戏平台
   - DOMAIN-SUFFIX,steamstatic.com,游戏平台
@@ -295,7 +295,7 @@ rules:
   - DOMAIN-SUFFIX,playstation.com,游戏平台
   - DOMAIN-SUFFIX,xbox.com,游戏平台
 
-  # Search and cloud / developer services
+  # 搜索、云服务与开发者平台
   - DOMAIN-SUFFIX,google.com,搜索引擎
   - DOMAIN-SUFFIX,googleapis.com,搜索引擎
   - DOMAIN-SUFFIX,gstatic.com,搜索引擎
@@ -306,13 +306,13 @@ rules:
   - DOMAIN-SUFFIX,gitlab.com,云服务
   - DOMAIN-SUFFIX,googleapis.cn,云服务
 
-  # China IP direct; all remaining traffic follows the selected proxy policy.
+  # 中国大陆 IP 直连；其余流量按所选策略组处理。
   - GEOIP,CN,DIRECT,no-resolve
   - MATCH,其他流量
 
-# Android app-level rules can be added ABOVE GEOIP,CN and MATCH.
-# PROCESS-NAME on Android matches application package names.
-# Examples (uncomment and change the package names if needed):
+# Android 应用级规则可添加在 GEOIP,CN 和 MATCH 规则之前。
+# Android 上的 PROCESS-NAME 用于匹配应用包名。
+# 示例（如需使用，请删除行首注释符，并按需修改应用包名）：
 # - PROCESS-NAME,com.google.android.youtube,流媒体
 # - PROCESS-NAME,org.telegram.messenger,社交平台
 # - PROCESS-NAME,com.openai.chatgpt,AI 服务
