@@ -16,7 +16,7 @@
 | Android YAML V0.1 | 已建立 | 初始配置草稿已提交仓库 |
 | YAML 基础语法解析 | 已验证 | 仅代表 YAML 格式可解析 |
 | 配置结构静态检查 | 已验证 | 已检查策略组、规则目标和引用关系 |
-| Mihomo 内核实际校验 | 待完成 | 需要使用 Mihomo 内核执行配置检查 |
+| Mihomo 内核实际校验 | 已验证 | 2026-12-04 通过 GitHub Actions，使用 Mihomo v1.19.34 执行 `-t` 配置检查 |
 | 机场订阅兼容性 | 待验证 | 尚未确认订阅地址是否直接返回 Mihomo/Clash 代理集合 YAML |
 | Android 客户端实测 | 待完成 | 当前没有完成真实设备导入和联网测试 |
 | 其他平台 | 暂缓 | 暂不安排需要 macOS、Linux 或 Apple 设备的人工实测 |
@@ -39,6 +39,12 @@
 - 不要将真实订阅 URL、访问令牌、密码或其他凭证提交到 GitHub。
 - 不要在聊天中粘贴订阅链接、令牌或包含凭证的配置。
 - 修改配置时请在本地副本中操作；提交前检查 Git 差异，确认没有私密信息。
+
+## 自动检查
+
+仓库已配置 GitHub Actions 工作流：`.github/workflows/android-config-check.yml`。Android 配置相关文件变更时会自动执行 YAML 解析、策略组与规则引用检查、订阅占位符检查，以及 Mihomo 内核配置校验。也可在 GitHub Actions 页面手动触发。
+
+[查看 Android 配置自动检查记录](https://github.com/Hub-Jim/Mihomo-Kernel-Universal-Script/actions/workflows/android-config-check.yml)
 
 ## 验证标准
 
