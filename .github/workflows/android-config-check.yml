@@ -76,6 +76,9 @@ jobs:
           print("订阅凭证检查通过：模板仍使用占位符。")
           PY
 
+      - name: 地区筛选正向、负向与兜底测试
+        run: python scripts/test_android_region_filters.py
+
       - name: 下载并校验 Mihomo 官方内核
         run: |
           curl -fL --retry 3 \
