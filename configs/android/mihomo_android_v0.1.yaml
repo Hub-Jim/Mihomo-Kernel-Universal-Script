@@ -31,8 +31,9 @@ tun:
   auto-detect-interface: true
   dns-hijack:
     - any:53
-  # strict-route is intentionally omitted for the first compatibility pass.
-  # Test it separately only if DNS leak prevention is needed and the client supports it.
+  # Android: strict-route helps prevent address leaks and allows DNS hijacking to work.
+  # If Android Private DNS is set to a custom provider, DNS hijacking may not work as expected.
+  strict-route: true
 
 # DNS bootstrap and resolver settings.
 dns:
@@ -93,8 +94,7 @@ proxy-groups:
 
   - name: "自动选择"
     type: url-test
-    use:
-      - airport
+    include-all-providers: true
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 80
