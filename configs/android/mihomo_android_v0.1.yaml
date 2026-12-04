@@ -4,11 +4,13 @@
 # 订阅地址：仅保留本地占位符；切勿在聊天中粘贴订阅凭证。
 #
 # 重要说明：
-# 1）请仅在本地将 YOUR_SUBSCRIPTION_URL 替换为返回 Mihomo/Clash 代理提供者 YAML 的地址。
-#    返回内容应为包含 "proxies:" 列表的 YAML 文档。Base64 订阅或完整客户端配置
-#    不保证能够直接作为 proxy-provider 使用。
+# 1）请仅在本地将 YOUR_SUBSCRIPTION_URL 替换为代理节点订阅地址。
+#    Mihomo HTTP proxy-provider 支持 YAML 节点列表、URI 节点列表及 Base64 编码的 URI 列表；
+#    完整客户端配置不等同于节点列表，不能假定可直接作为 proxy-provider 使用。
+#    如果机场格式不兼容，可研究使用自托管订阅转换器；不要把私人订阅交给不可信的公共转换服务。
 # 2）填入私人订阅地址后，请勿分享或提交此文件。
-# 3）地区策略组根据节点名称筛选；如果机场使用其他命名方式，请相应调整筛选条件。
+# 3）六个地区策略组根据节点名称筛选；新节点会随订阅更新自动进入匹配组。
+#    「全部节点」组不做地区筛选，未识别地区的新节点也能在这里找到。
 # 4）这是一份初始配置，尚未完成手机实机验证。
 # ============================================================
 
@@ -92,6 +94,7 @@ proxy-groups:
       - "🇸🇬 新加坡"
       - "🇺🇸 美国"
       - "🇰🇷 韩国"
+      - "全部节点"
       - DIRECT
     use:
       - airport
@@ -104,13 +107,18 @@ proxy-groups:
     tolerance: 80
     lazy: true
 
+  - name: "全部节点"
+    type: select
+    use:
+      - airport
+
   - name: "🇭🇰 香港"
     type: select
     proxies:
       - DIRECT
     use:
       - airport
-    filter: '(?i)(港|香港|HK|Hong[ -]?Kong)'
+    filter: '(?i)(香港|香港特别行政区|Hong[ -]?Kong|🇭🇰|(?:^|[^A-Za-z])HK(?:[^A-Za-z]|$))'
 
   - name: "🇹🇼 台湾"
     type: select
@@ -118,7 +126,7 @@ proxy-groups:
       - DIRECT
     use:
       - airport
-    filter: '(?i)(台|台湾|TW|Taiwan)'
+    filter: '(?i)(台湾|臺灣|台灣|台北|臺北|高雄|台中|臺中|Taipei|Taichung|Kaohsiung|🇹🇼|(?:^|[^A-Za-z])TW(?:[^A-Za-z]|$))'
 
   - name: "🇯🇵 日本"
     type: select
@@ -126,7 +134,7 @@ proxy-groups:
       - DIRECT
     use:
       - airport
-    filter: '(?i)(日|日本|JP|Japan)'
+    filter: '(?i)(日本|东京|東京|大阪|名古屋|横滨|橫濱|福冈|福岡|札幌|冲绳|沖繩|Tokyo|Osaka|Nagoya|Yokohama|Fukuoka|Sapporo|Okinawa|🇯🇵|(?:^|[^A-Za-z])JP(?:[^A-Za-z]|$))'
 
   - name: "🇸🇬 新加坡"
     type: select
@@ -134,7 +142,7 @@ proxy-groups:
       - DIRECT
     use:
       - airport
-    filter: '(?i)(新加坡|狮城|SG|Singapore)'
+    filter: '(?i)(新加坡|狮城|獅城|Singapore|🇸🇬|(?:^|[^A-Za-z])SG(?:[^A-Za-z]|$))'
 
   - name: "🇺🇸 美国"
     type: select
@@ -142,7 +150,7 @@ proxy-groups:
       - DIRECT
     use:
       - airport
-    filter: '(?i)(美|美国|US|United[ -]?States|America)'
+    filter: '(?i)(美国|美國|美西|美东|美東|洛杉矶|洛杉磯|纽约|紐約|西雅图|西雅圖|圣何塞|聖荷西|硅谷|United States|America|Los Angeles|San Francisco|Seattle|New York|San Jose|Silicon Valley|Chicago|Dallas|Miami|Ashburn|🇺🇸|(?:^|[^A-Za-z])US(?:[^A-Za-z]|$))'
 
   - name: "🇰🇷 韩国"
     type: select
@@ -150,7 +158,7 @@ proxy-groups:
       - DIRECT
     use:
       - airport
-    filter: '(?i)(韩|韩国|KR|Korea)'
+    filter: '(?i)(韩国|韓國|南韩|南韓|首尔|首爾|釜山|仁川|Seoul|Busan|Incheon|🇰🇷|(?:^|[^A-Za-z])KR(?:[^A-Za-z]|$))'
 
   - name: "AI 服务"
     type: select
