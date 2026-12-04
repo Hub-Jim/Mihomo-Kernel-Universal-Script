@@ -53,9 +53,11 @@ dns:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
   fake-ip-filter:
-    - '*.lan'
-    - '*.local'
-    - 'localhost'
+    # Keep single-label hostnames (for example, localhost) on real IPs.
+    - '*'
+    # Keep local network domains and their subdomains on real IPs.
+    - '+.lan'
+    - '+.local'
     - 'time.*.com'
     - 'time.*.gov'
     - 'ntp.*.com'
