@@ -4,7 +4,9 @@
 # Subscription: local placeholder only; never paste credentials into chat.
 #
 # IMPORTANT:
-# 1) Replace YOUR_SUBSCRIPTION_URL locally with your Clash-compatible subscription URL.
+# 1) Replace YOUR_SUBSCRIPTION_URL locally with a URL that returns a Mihomo/Clash proxy-provider YAML
+#    (a YAML document containing a "proxies:" list). Base64 subscriptions or full client configs
+#    are not guaranteed to work as a proxy-provider URL.
 # 2) Do not share this file after inserting your private subscription URL.
 # 3) Regional groups match node names. Adjust filters if your provider uses other names.
 # 4) This is a starter configuration, not yet validated on your phone.
@@ -246,6 +248,12 @@ rules:
   - DOMAIN-SUFFIX,gemini.google.com,AI 服务
   - DOMAIN-SUFFIX,ai.google.dev,AI 服务
 
+  # Music
+  - DOMAIN-SUFFIX,spotify.com,音乐服务
+  - DOMAIN-SUFFIX,scdn.co,音乐服务
+  - DOMAIN-SUFFIX,music.youtube.com,音乐服务
+  - DOMAIN-SUFFIX,deezer.com,音乐服务
+
   # Streaming / video
   - DOMAIN-SUFFIX,youtube.com,流媒体
   - DOMAIN-SUFFIX,youtu.be,流媒体
@@ -295,12 +303,6 @@ rules:
   - DOMAIN-SUFFIX,githubassets.com,云服务
   - DOMAIN-SUFFIX,gitlab.com,云服务
   - DOMAIN-SUFFIX,googleapis.cn,云服务
-
-  # Music
-  - DOMAIN-SUFFIX,spotify.com,音乐服务
-  - DOMAIN-SUFFIX,scdn.co,音乐服务
-  - DOMAIN-SUFFIX,music.youtube.com,音乐服务
-  - DOMAIN-SUFFIX,deezer.com,音乐服务
 
   # China IP direct; all remaining traffic follows the selected proxy policy.
   - GEOIP,CN,DIRECT,no-resolve
